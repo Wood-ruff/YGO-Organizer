@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CardRepo extends JpaRepository<Card,Long> {
 
     List<Card> findByCardId(String cardId);
-    List<Card> findByCardName(String cardId);
+    List<Card> findByCardName(String cardName);
 }
