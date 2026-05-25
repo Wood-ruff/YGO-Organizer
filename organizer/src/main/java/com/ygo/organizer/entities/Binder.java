@@ -1,22 +1,26 @@
 package com.ygo.organizer.entities;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 
+@Entity
 public class Binder {
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Id
     private Long id;
     private String name;
     @Lob
-    private String desc;
+    private String description;
 
     public Binder(String name, String desc) {
         this.name = name;
-        this.desc = desc;
+        this.description = desc;
     }
+
+    public Binder(){}
 
     public Long getId() {
         return id;
@@ -31,11 +35,11 @@ public class Binder {
     }
 
     public String getDesc() {
-        return desc;
+        return description;
     }
 
     public void setDesc(String desc) {
-        this.desc = desc;
+        this.description = desc;
     }
 
 }

@@ -4,24 +4,27 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-
-
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
-public class Card{
-
-
+public class Card {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+
+    @NotBlank
     private String cardId;
+    @NotBlank
     private String cardName;
     private String rarity;
 
-    public Card(String cardId, String cardName,String rarity){
+    public Card(String cardId, String cardName, String rarity) {
         this.cardId = cardId;
         this.cardName = cardName;
         this.rarity = rarity;
+    }
+
+    public Card() {
     }
 
     public void setCardId(String cardId) {
@@ -34,6 +37,10 @@ public class Card{
 
     public void setRarity(String rarity) {
         this.rarity = rarity;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getId() {
@@ -51,7 +58,4 @@ public class Card{
     public String getRarity() {
         return rarity;
     }
-
-    
-
 }

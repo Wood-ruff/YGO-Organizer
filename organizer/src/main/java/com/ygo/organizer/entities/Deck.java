@@ -23,6 +23,8 @@ public class Deck {
         this.location = location;
     }
 
+    public Deck() {}
+
 
     public long getId() {
         return id;
