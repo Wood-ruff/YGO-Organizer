@@ -2,6 +2,7 @@ package com.ygo.organizer.auth;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.*;
@@ -16,22 +17,23 @@ public class WebSecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        http.authorizeHttpRequests(
+        http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(
                 (requests) -> requests.requestMatchers("/", "/login")
-                .permitAll()
-                .anyRequest()
-                .authenticated());
+                        .permitAll()
+                        .anyRequest()
+                        .authenticated())
+                .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
 
     @Bean
-    PasswordEncoder passwordEncoder(){
+    PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    UserDetailsService UserDetailsService(PasswordEncoder encoder){
+    UserDetailsService userDetailsService(PasswordEncoder encoder) {
         String pw = encoder.encode("password");
         UserDetails user = User.withUsername("user").password(pw).roles("USER").build();
         return new InMemoryUserDetailsManager(user);
